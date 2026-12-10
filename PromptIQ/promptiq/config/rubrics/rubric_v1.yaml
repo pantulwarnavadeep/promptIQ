@@ -1,0 +1,33 @@
+# Prompt Quality rubric. Policy, response quality and efficiency are
+# scored separately and NEVER enter this weighted score.
+# Weights are MVP hypotheses; calibrate on human labels (ml/experiments).
+version: 1
+
+prompt_quality:
+  requirement_completeness:
+    weight: 0.29
+    description: Task-specific required details are present.
+  context_sufficiency:
+    weight: 0.21
+    description: Enough background to perform the task.
+  clarity:
+    weight: 0.21
+    description: Understandable and unambiguous.
+  task_definition:
+    weight: 0.14
+    description: Intended action and objective are identifiable.
+  output_constraints:
+    weight: 0.15
+    description: Format, length, audience, tone stated when needed.
+
+response_quality:
+  - addresses_task
+  - requirements_satisfied
+  - follows_constraints
+  - no_unsupported_claims
+
+score_bands:
+  poor: [0, 40]
+  fair: [40, 65]
+  good: [65, 85]
+  excellent: [85, 101]

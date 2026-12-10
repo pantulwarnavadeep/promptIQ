@@ -1,0 +1,63 @@
+# Task-specific requirement templates.
+# Each slot: required flag + cues used by the heuristic (baseline) extractor.
+# The LLM extractor uses `description`. Bump `version` on any change.
+version: 1
+
+tasks:
+  content_generation:
+    description: Write emails, posts, announcements or other prose.
+    intent_cues: [write, draft, email, post, announcement, blog, letter, message]
+    slots:
+      - { name: audience,  required: true,  description: Who will read it, cues: [to the, for the, audience, team, client, customer, manager, recipient] }
+      - { name: purpose,   required: true,  description: What the text should achieve, cues: [about, regarding, to inform, to announce, to request, purpose, so that] }
+      - { name: context,   required: true,  description: Background facts the writer needs, cues: [project, because, background, context, status, update] }
+      - { name: tone,      required: false, description: Tone or register, cues: [tone, formal, friendly, professional, casual] }
+      - { name: length,    required: false, description: Length limit, cues: [words, sentences, paragraphs, short, brief, under] }
+
+  code_generation:
+    description: Produce new code.
+    intent_cues: [implement, write a function, code, script, build, create a class, api]
+    slots:
+      - { name: language,     required: true,  description: Programming language or framework, cues: [python, javascript, typescript, java, c++, go, rust, sql, react, fastapi] }
+      - { name: functionality, required: true, description: What the code must do, cues: [that, which, should, must, takes, returns] }
+      - { name: io_spec,      required: true,  description: Inputs and outputs, cues: [input, output, returns, takes, accepts, parameter] }
+      - { name: constraints,  required: false, description: Performance, style or library constraints, cues: [without, using, only, must not, complexity, library] }
+      - { name: tests,        required: false, description: Tests or examples, cues: [test, example, e.g., for instance] }
+
+  debugging:
+    description: Find and fix a bug.
+    intent_cues: [debug, fix, error, bug, exception, traceback, not working, fails]
+    slots:
+      - { name: code,              required: true,  description: The failing code, cues: ["```", "def ", "function ", "class ", "import "] }
+      - { name: error_message,     required: true,  description: Exact error or traceback, cues: [error, exception, traceback, stack trace] }
+      - { name: expected_behavior, required: true,  description: What should happen, cues: [expected, should, supposed to, instead] }
+      - { name: environment,       required: false, description: Versions, OS, runtime, cues: [version, python 3, node, windows, linux, mac] }
+
+  data_analysis:
+    description: Analyze a dataset.
+    intent_cues: [analyze, analyse, dataset, data, insights, trends, statistics, chart]
+    slots:
+      - { name: dataset,            required: true,  description: Which data and its structure, cues: [dataset, csv, table, columns, rows, data] }
+      - { name: objective,          required: true,  description: Business question or goal, cues: [identify, find out, objective, goal, question, determine] }
+      - { name: dimensions,         required: true,  description: Variables or breakdowns to analyze, cues: [by region, by month, per, trend, segment, variable, column] }
+      - { name: output_format,      required: false, description: Report, chart, table, cues: [report, table, chart, graph, summary, dashboard] }
+
+  summarization:
+    description: Summarize a document or text.
+    intent_cues: [summarize, summarise, summary, tl;dr, condense, key points]
+    slots:
+      - { name: source,   required: true,  description: The text or document to summarize, cues: [this, attached, following, document, article, text] }
+      - { name: audience, required: false, description: Who the summary is for, cues: [for, audience, executive, team, students] }
+      - { name: length,   required: true,  description: Target length or format, cues: [words, bullet, sentences, paragraph, short] }
+      - { name: focus,    required: false, description: What to emphasize, cues: [focus, emphasize, especially, key] }
+
+  research:
+    description: Research a topic.
+    intent_cues: [research, compare, what are, explain, find information, literature, sources]
+    slots:
+      - { name: topic,   required: true,  description: Research topic, cues: [about, on, regarding, topic] }
+      - { name: scope,   required: true,  description: Time range, depth or boundaries, cues: [since, between, last, scope, only, limit] }
+      - { name: sources, required: false, description: Source requirements, cues: [sources, cite, papers, references, peer-reviewed] }
+      - { name: output_format, required: false, description: Format of findings, cues: [table, report, list, summary] }
+
+fallback_task: content_generation

@@ -1,0 +1,53 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: promptiq
+      POSTGRES_PASSWORD: promptiq
+      POSTGRES_DB: promptiq
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promptiq"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://promptiq:promptiq@db:5432/promptiq
+      REDIS_URL: redis://redis:6379/0
+      POLICY_PATH: /config/policies/default.yaml
+      TASK_TEMPLATES_PATH: /config/task_templates/tasks.yaml
+      RUBRIC_PATH: /config/rubrics/rubric_v1.yaml
+    volumes: [./config:/config:ro]
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: ./backend
+    command: arq app.workers.worker.WorkerSettings
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://promptiq:promptiq@db:5432/promptiq
+      REDIS_URL: redis://redis:6379/0
+      POLICY_PATH: /config/policies/default.yaml
+      TASK_TEMPLATES_PATH: /config/task_templates/tasks.yaml
+      RUBRIC_PATH: /config/rubrics/rubric_v1.yaml
+    volumes: [./config:/config:ro]
+    depends_on: [db, redis]
+
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

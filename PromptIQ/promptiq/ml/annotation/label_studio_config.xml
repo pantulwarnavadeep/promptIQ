@@ -1,0 +1,22 @@
+<View>
+  <Text name="prompt" value="$prompt"/>
+  <Choices name="task_category" toName="prompt" choice="single" required="true">
+    <Choice value="content_generation"/><Choice value="code_generation"/>
+    <Choice value="debugging"/><Choice value="data_analysis"/>
+    <Choice value="summarization"/><Choice value="research"/>
+  </Choices>
+  <Rating name="requirement_completeness" toName="prompt" maxRating="5"/>
+  <Rating name="context_sufficiency" toName="prompt" maxRating="5"/>
+  <Rating name="clarity" toName="prompt" maxRating="5"/>
+  <Rating name="task_definition" toName="prompt" maxRating="5"/>
+  <Rating name="output_constraints" toName="prompt" maxRating="5"/>
+  <Labels name="slots" toName="prompt">
+    <Label value="audience"/><Label value="purpose"/><Label value="context"/>
+    <Label value="constraint"/><Label value="code"/><Label value="error_message"/>
+  </Labels>
+  <Choices name="policy_severity" toName="prompt" choice="single">
+    <Choice value="none"/><Choice value="low"/><Choice value="medium"/>
+    <Choice value="high"/><Choice value="critical"/>
+  </Choices>
+  <TextArea name="missing_requirements" toName="prompt" placeholder="comma-separated"/>
+</View>

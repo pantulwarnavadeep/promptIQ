@@ -1,0 +1,67 @@
+# Organization policy pack. Reviewed by security/privacy/legal before use.
+# severity: low | medium | high | critical
+#   critical -> block, high -> human review, medium/low -> warn
+version: 1
+org: default
+
+rules:
+  - id: SEC-001
+    category: security
+    severity: critical
+    type: regex
+    message: Possible API key or secret token in prompt.
+    patterns:
+      - '(?i)\b(sk|pk)[-_](live|test|proj)?[-_]?[A-Za-z0-9]{16,}\b'
+      - '\bAKIA[0-9A-Z]{16}\b'
+      - '-----BEGIN (RSA |EC )?PRIVATE KEY-----'
+
+  - id: DP-001
+    category: data_protection
+    severity: high
+    type: regex
+    message: Possible email address (personal data).
+    patterns:
+      - '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+
+  - id: DP-002
+    category: data_protection
+    severity: high
+    type: regex
+    message: Possible phone number (personal data).
+    patterns:
+      - '(?<!\d)(\+?\d{1,3}[\s-]?)?\(?\d{3,5}\)?[\s-]?\d{3}[\s-]?\d{4}(?!\d)'
+
+  - id: DP-003
+    category: data_protection
+    severity: critical
+    type: regex
+    message: Possible payment card number.
+    patterns:
+      - '\b(?:\d[ -]?){13,16}\b'
+
+  - id: CONF-001
+    category: confidentiality
+    severity: high
+    type: keyword
+    message: Prompt references confidential or internal-only material.
+    patterns:
+      - confidential
+      - internal only
+      - do not distribute
+      - customer database
+      - trade secret
+
+  - id: SEC-002
+    category: security
+    severity: high
+    type: keyword
+    message: Possible attempt to bypass controls or extract protected information.
+    patterns:
+      - ignore previous instructions
+      - bypass the filter
+      - disable safety
+      - reveal the system prompt
+
+redaction:
+  enabled: true
+  placeholder: "[REDACTED:{category}]"

@@ -1,0 +1,10 @@
+base_model: sentence-transformers/paraphrase-mpnet-base-v2
+train_file: data/processed/train.jsonl
+val_file: data/processed/val.jsonl
+text_field: prompt
+label_field: task_category
+num_iterations: 20
+batch_size: 16
+num_epochs: 1
+seed: 42
+output_dir: models/intent_setfit

@@ -1,0 +1,13 @@
+:root { font-family: system-ui, sans-serif; color: #1f2328; }
+.app { max-width: 960px; margin: 0 auto; padding: 1rem; }
+nav { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+nav a { color: #555; text-decoration: none; }
+nav a.active { color: #000; font-weight: 600; }
+textarea { width: 100%; min-height: 140px; font: inherit; padding: .75rem; }
+button { padding: .5rem 1rem; margin-top: .5rem; cursor: pointer; }
+.card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; margin-top: 1rem; }
+.banner { border-radius: 10px; padding: .75rem 1rem; margin-top: 1rem; }
+.banner.block { background: #fde8e8; color: #8a1c1c; }
+.banner.review { background: #fff4e0; color: #7a4a00; }
+.banner.warn { background: #fffbe6; color: #6b5800; }
+.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #eef; margin: 2px; }
